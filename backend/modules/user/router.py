@@ -134,7 +134,7 @@ async def request_password_reset(email: str, db: Session = Depends(get_db)):
     db.add(PasswordResetToken(email=email, token=token, expires_at=expires_at))
     db.commit()
 
-    reset_link = f"https://dsic.duckdns.org/ownerbot/reset-password?token={token}"
+    reset_link = f"https://dsline.duckdns.org/ownerbot/reset-password?token={token}"
 
     message = MessageSchema(
         subject="[사장봇] 비밀번호 재설정 링크",
