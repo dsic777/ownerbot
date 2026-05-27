@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends, HTTPException
+﻿from fastapi import APIRouter, Depends, HTTPException
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
 from jose import ExpiredSignatureError, JWTError
 from jose import jwt as jose_jwt
@@ -134,7 +134,7 @@ async def request_password_reset(email: str, db: Session = Depends(get_db)):
     db.add(PasswordResetToken(email=email, token=token, expires_at=expires_at))
     db.commit()
 
-    reset_link = f"https://dsline.duckdns.org/ownerbot/reset-password?token={token}"
+    reset_link = f"https://dspro.duckdns.org/ownerbot/reset-password?token={token}"
 
     message = MessageSchema(
         subject="[사장봇] 비밀번호 재설정 링크",
